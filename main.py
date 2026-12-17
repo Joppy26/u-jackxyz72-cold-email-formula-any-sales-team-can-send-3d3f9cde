@@ -3,20 +3,17 @@
 
 import os
 
-# Revision pass: made [trigger] a noun phrase ("Saw [Company]'s [trigger]")
-# so the same fill works grammatically in subject line 2 and the opener,
-# and added a concrete cost placeholder so the pain line lands harder.
 ENTRY = """SUBJECT (pick one)
 1. [Name], one idea for [Company]
 2. Noticed [trigger] at [Company]
-3. [Result] without [hassle]?
-4. Who owns [task] at [Company]?
+3. [Company]: [result] without [hassle]?
+4. Quick question on [task], [Name]
 
-FILL (60 sec): [trigger]=recent hire/launch/change; [pain]=costly bottleneck; [result]=measurable win; [proof]=similar customer + number/time.
+FILL (60 sec): [trigger]=recent hire, launch or change; [pain]=costly bottleneck; [result]=measurable win; [proof]=similar customer + number/time.
 
 Hi [Name],
 
-Saw [Company]'s [trigger]. Teams at that stage usually hit [pain], and it quietly costs [cost: hours, $, or missed deals].
+Saw [Company]'s [trigger]. Teams at that stage usually hit [pain], and it quietly costs [cost: hours, money or missed deals].
 
 We help [peer type] get [result] by [how, in five words], without [hassle]. [Proof: e.g. Acme cut X by 30% in 6 weeks.]
 
@@ -34,8 +31,11 @@ Hi [Name], quick bump. Wrong person or bad timing? Reply "no" and I'll close thi
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-1000 non-whitespace chars.
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     assert ENTRY.strip(), "entry must not be only whitespace"
+    for required in ("SUBJECT", "FOLLOW-UP", 'Reply "send"'):
+        assert required in ENTRY, required
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
