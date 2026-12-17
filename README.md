@@ -6,7 +6,11 @@
 
 Bounty: https://make.fun/bounty/u-jackxyz72-cold-email-formula-any-sales-team-can-send-3d3f9cde
 
-A reusable, copy-paste cold email formula for any product, under 1000 characters: four subject line variants, a 60-second fill-in guide, a personalized opener tied to a real trigger, a proof line, one low-friction reply CTA ("send"), and a short day-3 follow-up with an easy "no" opt-out. A rep fills in the bracketed blanks and sends.
+One copy-paste cold email a rep can personalise in a minute:
+four subject options, a trigger-to-pain opener, one proof line
+with a number and timeframe, a reply-yes call to action, and a
+day-three bump that makes saying no easy. Under 1000 characters,
+no call or deck required from the prospect.
 
 ## Run
 

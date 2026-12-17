@@ -1,45 +1,49 @@
 #!/usr/bin/env python3
-"""Write the cold email formula entry to /output/entry.txt."""
+"""Emit the send-ready cold email formula as entry.txt."""
 
 import os
+from pathlib import Path
 
-ENTRY = """SUBJECT (pick one)
-1. [Name], one idea for [Company]
-2. Noticed [trigger] at [Company]
-3. [Company]: [result] without [hassle]?
-4. Quick question on [task], [Name]
+FORMULA = """PICK A SUBJECT
+- [First name], idea for [Company]'s [team]
+- Congrats on [trigger], [First name]
+- [Outcome] for [Company], minus [friction]
+- [First name], worth a two-minute look?
 
-FILL (60 sec): [trigger]=recent hire, launch or change; [pain]=costly bottleneck; [result]=measurable win; [proof]=similar customer + number/time.
+BEFORE YOU SEND (one minute)
+trigger = a hire, launch, funding or expansion you can name.
+pain = the bottleneck that trigger creates.
+proof = one similar customer, one number, one timeframe.
 
-Hi [Name],
+Hi [First name],
 
-Saw [Company]'s [trigger]. Teams at that stage usually hit [pain], and it quietly costs [cost: hours, money or missed deals].
+Noticed [Company] just [trigger]. That usually stretches [team] on [pain], and the hidden cost is [cost].
 
-We help [peer type] get [result] by [how, in five words], without [hassle]. [Proof: e.g. Acme cut X by 30% in 6 weeks.]
+We helped [peer company] reach [outcome] in [timeframe] by [method in plain words], with no [friction].
 
-Open to a look? Reply "send" and I'll share a 2-minute example tailored to [Company]. No call, no deck, no pitch.
+Want the two-minute version mapped to [Company]? Reply "yes" and it is in your inbox today. No meeting attached.
 
-Thanks,
-[Your name]
-[Role] | [Your company]
+Best,
+[Sender]
+[Title], [Company]
 
-FOLLOW-UP (day 3, same thread)
-Hi [Name], quick bump. Wrong person or bad timing? Reply "no" and I'll close this out. If [pain] matters, reply "send" and the example is yours today.
+BUMP ON DAY THREE (reply in thread)
+Hi [First name], floating this back up. If [pain] is not a priority, a quick "no" closes the loop. If it is, reply "yes" and I will send the example.
 
-[Your name]
+[Sender]
 """
 
 
-def main() -> None:
-    # Gate guard: the sealed scorer accepts 1-1000 non-whitespace chars.
-    assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
-    assert ENTRY.strip(), "entry must not be only whitespace"
-    for required in ("SUBJECT", "FOLLOW-UP", 'Reply "send"'):
-        assert required in ENTRY, required
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+def write_entry() -> Path:
+    body = FORMULA.strip() + "\n"
+    assert 1 <= len(body) <= 1000, len(body)
+    for marker in ("PICK A SUBJECT", "BUMP ON DAY THREE", 'Reply "yes"'):
+        assert marker in body, marker
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(body, encoding="utf-8", newline="\n")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
